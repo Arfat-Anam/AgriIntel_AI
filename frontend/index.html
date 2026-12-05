@@ -1,0 +1,601 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AgriIntel AI - Agriculture Supply Chain and Financial Intelligence System">
+    <title>AgriIntel AI | Intelligence Platform</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="css/style.css">
+
+    <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+
+<body>
+<div class="app-shell">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">A</div>
+            <div>
+                <h2>AgriIntel <span>AI</span></h2>
+                <small>Decision Intelligence</small>
+            </div>
+        </div>
+
+        <div class="sidebar-label">WORKSPACE</div>
+
+        <nav class="sidebar-nav">
+            <a href="#overview" class="nav-link active">◈ <span>Overview</span></a>
+            <a href="#prediction" class="nav-link">✦ <span>AI Prediction Center</span></a>
+            <a href="#companies" class="nav-link">▤ <span>Company Explorer</span></a>
+            <a href="#financial" class="nav-link">▥ <span>Financial Analytics</span></a>
+            <a href="#comparison" class="nav-link">⇄ <span>Company Comparison</span></a>
+            <a href="#transport" class="nav-link">⌁ <span>Transport Intelligence</span></a>
+            <a href="#weather" class="nav-link">☁ <span>Weather Intelligence</span></a>
+            <a href="#risk" class="nav-link">△ <span>Risk Analysis</span></a>
+            <a href="#decision-support" class="nav-link">◎ <span>Decision Simulator</span></a>
+            <a href="#data" class="nav-link">▣ <span>Data Management</span></a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <span class="status-dot"></span>
+            Demonstration Environment
+            <small>Synthetic datasets</small>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">AGRICULTURE × FINANCE × AI</p>
+                <h1>Intelligence Dashboard</h1>
+            </div>
+            <button id="themeToggle" class="theme-btn">☀ Light Mode</button>
+        </header>
+
+        <div class="content-area">
+
+            <!-- OVERVIEW -->
+            <section id="overview" class="page-section active">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">SYSTEM OVERVIEW</p>
+                        <h2>Supply Chain Intelligence at a Glance</h2>
+                        <p class="muted-note">A unified view of financial and operational indicators.</p>
+                    </div>
+                    <span class="data-badge">SYNTHETIC DEMONSTRATION DATA</span>
+                </div>
+
+                <div class="kpi-grid">
+                    <div class="kpi-card">
+                        <span>Companies</span>
+                        <strong id="totalCompanies">—</strong>
+                        <small>Financial dataset</small>
+                    </div>
+                    <div class="kpi-card">
+                        <span>Shipments</span>
+                        <strong id="totalShipments">—</strong>
+                        <small>Shipment records</small>
+                    </div>
+                    <div class="kpi-card">
+                        <span>Average Spoilage</span>
+                        <strong id="averageSpoilage">—</strong>
+                        <small>Estimated percentage</small>
+                    </div>
+                    <div class="kpi-card">
+                        <span>Average Risk Score</span>
+                        <strong id="averageRisk">—</strong>
+                        <small>Demonstration records</small>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="panel">
+                        <h3>Company Revenue</h3>
+                        <div id="financialChart" class="chart-container"></div>
+                    </div>
+                    <div class="panel">
+                        <h3>Industry Distribution</h3>
+                        <div id="industryChart" class="chart-container"></div>
+                    </div>
+                    <div class="panel full-width">
+                        <h3>Revenue Trend</h3>
+                        <div id="revenueChart" class="chart-container"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- AI PREDICTION -->
+            <section id="prediction" class="page-section">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">MACHINE LEARNING</p>
+                        <h2>AI Spoilage Prediction Center</h2>
+                        <p class="muted-note">Estimate shipment spoilage from operational and environmental inputs.</p>
+                    </div>
+                    <span class="model-tag">Random Forest Regression</span>
+                </div>
+
+                <div class="panel">
+                    <form id="predictionForm">
+                        <div class="form-grid">
+                            <div class="form-field">
+                                <label for="shipment_quantity_tonnes">Shipment Quantity (Tonnes)</label>
+                                <input id="shipment_quantity_tonnes" type="number" min="0.1" step="0.1" value="15" required>
+                            </div>
+                            <div class="form-field">
+                                <label for="transit_duration_hours">Transit Duration (Hours)</label>
+                                <input id="transit_duration_hours" type="number" min="0" step="0.1" value="12" required>
+                            </div>
+                            <div class="form-field">
+                                <label for="delay_hours">Delay (Hours)</label>
+                                <input id="delay_hours" type="number" min="0" step="0.1" value="3" required>
+                            </div>
+                            <div class="form-field">
+                                <label for="ambient_temp_c">Ambient Temperature (°C)</label>
+                                <input id="ambient_temp_c" type="number" step="0.1" value="32" required>
+                            </div>
+                            <div class="form-field">
+                                <label for="temperature_exposure_c">Temperature Exposure (°C)</label>
+                                <input id="temperature_exposure_c" type="number" step="0.1" value="35" required>
+                            </div>
+                            <div class="form-field">
+                                <label for="rainfall_mm">Rainfall (mm)</label>
+                                <input id="rainfall_mm" type="number" min="0" step="0.1" value="5" required>
+                            </div>
+                            <div class="form-field">
+                                <label for="product_category">Product Category</label>
+                                <select id="product_category" required>
+                                    <option value="Perishable">Perishable</option>
+                                    <option value="Semi-Perishable">Semi-Perishable</option>
+                                    <option value="Non-Perishable">Non-Perishable</option>
+                                </select>
+                            </div>
+                            <div class="form-field">
+                                <label for="product_type">Product Type</label>
+                                <select id="product_type" required>
+                                    <option value="Fresh Produce">Fresh Produce</option>
+                                </select>
+                            </div>
+                            <div class="form-field">
+                                <label for="weather_condition">Weather Condition</label>
+                                <select id="weather_condition" required>
+                                    <option value="Hot">Hot</option>
+                                    <option value="Normal">Normal</option>
+                                    <option value="Rainy">Rainy</option>
+                                    <option value="Cold">Cold</option>
+                                </select>
+                            </div>
+                            <div class="form-field">
+                                <label for="cooling_availability">Cooling Availability</label>
+                                <select id="cooling_availability" required>
+                                    <option value="No">No</option>
+                                    <option value="Yes">Yes</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <button type="submit" id="predictBtn" class="primary-btn">Predict Spoilage</button>
+                    </form>
+                </div>
+
+                <div id="predictionResult" class="panel result-panel">
+                    <div class="prediction-placeholder">Enter shipment details and run the prediction.</div>
+                </div>
+
+                <div class="panel">
+                    <h3>Model Evaluation Metrics</h3>
+                    <div id="modelMetrics"></div>
+                </div>
+            </section>
+
+            <!-- COMPANY EXPLORER -->
+            <section id="companies" class="page-section">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">COMPANY DATABASE</p>
+                        <h2>Company Explorer</h2>
+                        <p class="muted-note">Explore company-level annual financial records.</p>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Company</th><th>Symbol</th><th>Year</th>
+                                    <th>Revenue (Bn)</th><th>Net Profit (Bn)</th>
+                                    <th>EPS</th><th>Margin</th><th>Data</th>
+                                </tr>
+                            </thead>
+                            <tbody id="companyTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FINANCIAL ANALYTICS -->
+            <section id="financial" class="page-section">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">FINANCIAL INTELLIGENCE</p>
+                        <h2>Financial Analytics</h2>
+                        <p class="muted-note">Revenue, profitability and financial performance indicators.</p>
+                    </div>
+                    <span class="data-badge">SYNTHETIC DATA</span>
+                </div>
+
+                <div class="kpi-grid">
+                    <div class="kpi-card">
+                        <span>Companies Analyzed</span>
+                        <strong id="financialCompanyCount">—</strong>
+                    </div>
+                    <div class="kpi-card">
+                        <span>Total Revenue (PKR Bn)</span>
+                        <strong id="financialTotalRevenue">—</strong>
+                    </div>
+                    <div class="kpi-card">
+                        <span>Total Net Profit (PKR Bn)</span>
+                        <strong id="financialTotalProfit">—</strong>
+                    </div>
+                    <div class="kpi-card">
+                        <span>Average Net Margin</span>
+                        <strong id="financialAverageMargin">—</strong>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="panel">
+                        <h3>Revenue by Company</h3>
+                        <div id="financialRevenueChart" class="chart-container"></div>
+                    </div>
+                    <div class="panel">
+                        <h3>Profitability Comparison</h3>
+                        <div id="financialProfitChart" class="chart-container"></div>
+                    </div>
+                    <div class="panel full-width">
+                        <h3>Net Profit Margin Trend</h3>
+                        <div id="financialTrendChart" class="chart-container"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- COMPARISON -->
+            <section id="comparison" class="page-section">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">BENCHMARKING</p>
+                        <h2>Company Financial Comparison</h2>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <div id="comparisonChart" class="chart-container"></div>
+                </div>
+                <div class="panel">
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Company</th><th>Symbol</th><th>Revenue</th>
+                                    <th>Net Profit</th><th>Net Margin</th>
+                                    <th>ROA</th><th>ROE</th><th>Debt / Assets</th>
+                                </tr>
+                            </thead>
+                            <tbody id="comparisonTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TRANSPORT -->
+            <section id="transport" class="page-section">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">LOGISTICS INTELLIGENCE</p>
+                        <h2>Transport & Route Intelligence</h2>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <h3>Reference Route: Multan – Lahore</h3>
+                    <div id="routeMap" class="route-map"></div>
+                    <p class="muted-note">Illustrative reference line, not a verified navigation route.</p>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="panel">
+                        <h3>Transport Cost by Route</h3>
+                        <div id="transportCostChart" class="chart-container"></div>
+                    </div>
+                    <div class="panel">
+                        <h3>Transit Time by Route</h3>
+                        <div id="transportTimeChart" class="chart-container"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- WEATHER -->
+            <section id="weather" class="page-section">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">ENVIRONMENTAL INTELLIGENCE</p>
+                        <h2>Weather Intelligence</h2>
+                    </div>
+                    <span class="data-badge">DEMONSTRATION RECORDS</span>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="panel">
+                        <h3>Temperature Trends</h3>
+                        <div id="weatherChart" class="chart-container"></div>
+                    </div>
+                    <div class="panel">
+                        <h3>Rainfall Trends</h3>
+                        <div id="rainfallChart" class="chart-container"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- RISK -->
+            <section id="risk" class="page-section">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">OPERATIONAL RISK</p>
+                        <h2>Shipment Risk Analysis</h2>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <div id="riskChart" class="chart-container"></div>
+                </div>
+
+                <div class="panel">
+                    <h3>Shipment Risk Records</h3>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Shipment</th><th>Category</th><th>Route</th>
+                                    <th>Spoilage</th><th>Exposure (PKR)</th>
+                                    <th>Risk Score</th><th>Risk Level</th>
+                                </tr>
+                            </thead>
+                            <tbody id="riskTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- DECISION SIMULATOR -->
+            <section id="decision-support" class="page-section">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">SCENARIO PLANNING</p>
+                        <h2>Decision Simulator</h2>
+                        <p class="muted-note">Compare operational strategies for a selected company and product.</p>
+                    </div>
+                    <span class="model-tag">Scenario-based estimates</span>
+                </div>
+
+                <div class="panel">
+                    <form id="scenarioForm">
+                        <div class="scenario-form-grid">
+
+                            <div class="form-field">
+                                <label for="scenarioCompany">Select Company</label>
+                                <select id="scenarioCompany" required>
+                                    <option value="">Loading companies...</option>
+                                </select>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="scenarioProduct">Product Type</label>
+                                <select id="scenarioProduct" required>
+                                    <option value="">Loading products...</option>
+                                </select>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="scenarioQuantity">Shipment Quantity (Tonnes)</label>
+                                <input id="scenarioQuantity" type="number" min="0.1" step="0.1" value="15" required>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="scenarioValue">Total Product Value (PKR)</label>
+                                <input id="scenarioValue" type="number" min="1" value="1000000" required>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="scenarioOrigin">Origin</label>
+                                <input id="scenarioOrigin" type="text" value="Multan" required>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="scenarioDestination">Destination</label>
+                                <input id="scenarioDestination" type="text" value="Lahore" required>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="scenarioTransit">Transit Duration (Hours)</label>
+                                <input id="scenarioTransit" type="number" min="1" value="12" required>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="scenarioWeather">Weather Condition</label>
+                                <select id="scenarioWeather">
+                                    <option value="Normal">Normal</option>
+                                    <option value="Hot">Hot</option>
+                                    <option value="Rainy">Rainy</option>
+                                    <option value="Stormy">Stormy</option>
+                                    <option value="Cold">Cold</option>
+                                </select>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="scenarioCooling">Cooling Availability</label>
+                                <select id="scenarioCooling">
+                                    <option value="No">No</option>
+                                    <option value="Yes">Yes</option>
+                                </select>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="scenarioCostPerKm">Transport Cost per Tonne per KM (PKR)</label>
+                                <input id="scenarioCostPerKm" type="number" min="0" step="0.1" value="8" required>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="scenarioTransportCost">Reference Distance (KM)</label>
+                                <input id="scenarioTransportCost" type="number" min="1" value="350" required>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="scenarioSpoilage">Baseline Spoilage (%)</label>
+                                <input id="scenarioSpoilage" type="number" min="0" max="100" step="0.1" value="5" required>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="scenarioExposure">Temperature Exposure (°C)</label>
+                                <input id="scenarioExposure" type="number" step="0.1" value="32">
+                            </div>
+
+                            <div class="form-field">
+                                <label for="scenarioRiskLevel">Current Risk Level</label>
+                                <select id="scenarioRiskLevel">
+                                    <option value="Low">Low</option>
+                                    <option value="Medium" selected>Medium</option>
+                                    <option value="High">High</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="scenario-actions">
+                            <button type="submit" class="primary-btn" id="runScenario">Run Scenario Analysis</button>
+                            <button type="reset" class="secondary-btn" id="scenarioReset">Reset</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div id="scenarioResult" class="panel result-panel">
+                    <div class="prediction-placeholder">Select a company and product to begin scenario analysis.</div>
+                </div>
+
+                <div class="panel">
+                    <h3>Strategy Comparison</h3>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Strategy</th><th>Transit</th><th>Spoilage</th>
+                                    <th>Total Cost</th><th>Estimated Product Loss</th>
+                                    <th>Total Exposure</th>
+                                </tr>
+                            </thead>
+                            <tbody id="scenarioComparisonBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- DATA MANAGEMENT -->
+            <section id="data" class="page-section">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">DATA OPERATIONS</p>
+                        <h2>Data Management Center</h2>
+                        <p class="muted-note">Monitor demonstration datasets and process company-provided CSV files.</p>
+                    </div>
+                    <button id="refreshData" class="secondary-btn">Refresh Datasets</button>
+                </div>
+
+                <div class="panel">
+                    <h3>Dataset Status</h3>
+                    <p id="dataStatus" class="muted-note">Loading datasets...</p>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr><th>Dataset</th><th>Records</th><th>Status</th><th>Source</th></tr>
+                            </thead>
+                            <tbody id="datasetStatusBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <h3>Shipment Dataset Preview</h3>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Shipment</th><th>Product</th><th>Quantity</th>
+                                    <th>Transit</th><th>Spoilage</th><th>Risk</th><th>Source</th>
+                                </tr>
+                            </thead>
+                            <tbody id="dataTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- COMPANY CSV UPLOAD -->
+                <div class="panel">
+                    <div class="section-heading compact-heading">
+                        <div>
+                            <p class="eyebrow">CUSTOM COMPANY DATA</p>
+                            <h2>Company CSV Upload & Customization</h2>
+                            <p class="muted-note">Upload a company's own CSV, inspect it, standardize columns and prepare a downloadable analysis file.</p>
+                        </div>
+                        <span class="data-badge">Separate workspace</span>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-field">
+                            <label for="uploadedCompanyName">Company Name</label>
+                            <input id="uploadedCompanyName" type="text" placeholder="e.g. ABC Foods Limited">
+                        </div>
+                        <div class="form-field">
+                            <label for="companyCsvFile">Select Company CSV File</label>
+                            <input id="companyCsvFile" type="file" accept=".csv,text/csv">
+                        </div>
+                    </div>
+
+                    <div class="scenario-actions">
+                        <button type="button" class="primary-btn" id="processCompanyCSV">Analyze & Customize CSV</button>
+                        <button type="button" class="secondary-btn" id="downloadCompanyCSV" disabled>Download Customized CSV</button>
+                    </div>
+
+                    <div id="companyCSVStatus" class="upload-status">No company file uploaded yet.</div>
+
+                    <div id="companyCSVSummary" class="kpi-grid upload-summary"></div>
+
+                    <h3>Customized CSV Preview</h3>
+                    <div class="table-responsive">
+                        <table>
+                            <thead id="companyCSVHead"></thead>
+                            <tbody id="companyCSVPreview"></tbody>
+                        </table>
+                    </div>
+                    <p class="muted-note">Preview displays up to 20 rows. The downloaded file contains all processed rows.</p>
+                </div>
+            </section>
+
+        </div>
+
+        <footer class="main-footer">
+            <span>AgriIntel AI · Agriculture Supply Chain & Financial Intelligence</span>
+            <span>Prototype · Synthetic Demonstration Data</span>
+        </footer>
+    </main>
+</div>
+
+<script src="js/script.js"></script>
+</body>
+</html>

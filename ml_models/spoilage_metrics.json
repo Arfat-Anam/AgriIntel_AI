@@ -1,0 +1,10 @@
+{
+    "model": "Random Forest Regression",
+    "dataset": "Synthetic Demonstration Data",
+    "total_records": 500,
+    "training_records": 400,
+    "testing_records": 100,
+    "mae": 0.4254,
+    "rmse": 1.142,
+    "r2_score": 0.9048
+}
