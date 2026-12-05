@@ -5,7 +5,7 @@
    Decision Simulator + Company CSV Customization
 ========================================================= */
 
-const API_BASE = "http://127.0.0.1:5000";
+const API_BASE = "";
 
 const DATA_FILES = {
     financial: "../datasets/company_financials.csv",
